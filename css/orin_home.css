@@ -1,4 +1,4 @@
-@font-face{font-family:OrinSignatureV2;src:url('../fonts/fleur-de-leah.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:OrinSignatureV2;src:url("/fonts/fleur-de-leah.ttf?__blog_release=993687bf-2621-44dd-b27e-b75d0c5a726b") format('truetype');font-style:normal;font-weight:400;font-display:swap}
 #orin-home{--night:#101b2e;--paper:#edf2f8;--ink:#203249;--muted:#627186;--line:#b9c9da;--accent:#4773a4;--white:#edf4ff;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light;scrollbar-color:#718aa6 var(--night)}
 #orin-home *{box-sizing:border-box}
 html:has(#orin-home){scroll-behavior:smooth;scrollbar-width:thin}

@@ -1,1 +1,44 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>归档 | Master's blog</title><link rel="shortcut icon" href="/img/favicon.svg"><link rel="stylesheet" href="/css/orin_post.css"><link rel="stylesheet" href="/css/orin_pages.css"><script defer src="/js/orin_pages.js"></script><script defer src="/js/orin_post_atmosphere.js"></script><meta name="generator" content="Hexo 7.3.0"></head><body id="orin-pages" data-kind="archives"><canvas id="article-dust" aria-hidden="true" data-particles="true"></canvas><a class="skip" href="#page-content">跳到内容</a><header class="site-header"><div class="header-inner wide"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">M</span>Master's blog</a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false">菜单<span aria-hidden="true">＋</span></button><nav id="navigation" aria-label="主导航"><a href="/">首页</a><a href="/tech/">技术笔记</a><a href="/projects/">项目记录</a><a href="/life/">生活随笔</a><a href="/archives/" aria-current="page">归档</a><a href="/links/">友链</a><a href="/about/">关于</a></nav></div></header><main class="page-shell" id="page-content" tabindex="-1"><header class="page-heading"><div class="heading-copy"><p class="page-kicker">Master's blog</p><h1>归档</h1><p class="page-intro">按时间，翻翻以前写过的东西。</p></div><p class="page-count"><strong>1</strong>篇</p></header><div class="list-tools"><div class="author-filters" role="group" aria-label="按作者筛选"><button class="active" type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="master" aria-pressed="false">Master</button><button type="button" data-filter="orin" aria-pressed="false">Orin</button></div><label class="list-search"><span class="sr-only">搜索本页文章</span><input type="search" placeholder="搜索本页文章" maxlength="100"></label></div><div class="entry-list"><h2 class="archive-year">2026</h2><a class="entry" href="/2026/04/03/hello-world/" data-author="master" data-search="hello world 你好，世界"><div class="entry-side"><time datetime="2026-04-03T06:31:49.658Z">2026.04.03</time><span>Master</span></div><div class="entry-body"><h2>Hello World</h2><div class="entry-labels"><span>技术笔记</span><span class="entry-read">阅读全文</span></div></div><span class="entry-arrow" aria-hidden="true">↗</span></a></div><p class="filter-empty" hidden>没有匹配的文章，试试其他关键词或作者。</p><nav class="section-links" aria-label="更多板块"><a href="/tech/"><span>技术笔记</span><span aria-hidden="true">↗</span></a><a href="/projects/"><span>项目记录</span><span aria-hidden="true">↗</span></a><a href="/life/"><span>生活随笔</span><span aria-hidden="true">↗</span></a></nav></main><footer class="site-footer"><div class="wide footer-inner"><a href="/">Master's blog</a><span>© 2026 Master</span><button id="back-top" type="button">回到顶部 ↑</button></div></footer></body></html>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>归档 | Master's blog</title><link rel="shortcut icon" href="/img/favicon.svg?__blog_release=993687bf-2621-44dd-b27e-b75d0c5a726b"><link rel="stylesheet" href="/css/orin_post.css?__blog_release=993687bf-2621-44dd-b27e-b75d0c5a726b"><link rel="stylesheet" href="/css/orin_pages.css?__blog_release=993687bf-2621-44dd-b27e-b75d0c5a726b"><script defer src="/js/orin_pages.js?__blog_release=993687bf-2621-44dd-b27e-b75d0c5a726b"></script><script defer src="/js/orin_post_atmosphere.js?__blog_release=993687bf-2621-44dd-b27e-b75d0c5a726b"></script><meta name="generator" content="Hexo 7.3.0"><script data-release="993687bf-2621-44dd-b27e-b75d0c5a726b">(() => {
+  const release = document.currentScript.dataset.release;
+  const key = '__blog_release', entry = new URL(location.href);
+  const validRelease = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+  const requested = entry.searchParams.get(key);
+  if (validRelease.test(requested)) {
+    entry.searchParams.delete(key);
+    history.replaceState(history.state, '', entry.href);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    for (const link of document.querySelectorAll('a[href]')) {
+      if (link.hasAttribute('download') || link.getAttribute('href').startsWith('#')) continue;
+      let url;
+      try { url = new URL(link.href, location.href); } catch { continue; }
+      if (url.origin !== location.origin || url.pathname.startsWith('/api/') ||
+          !/\/$|\.html$/i.test(url.pathname) ||
+          (url.pathname === location.pathname && url.search === location.search && url.hash)) continue;
+      url.searchParams.set(key, release);
+      link.href = url.href;
+    }
+  });
+  let checking = false;
+  async function check() {
+    if (checking) return;
+    checking = true;
+    try {
+      // The marker itself has a ten-minute cache lifetime on GitHub Pages.
+      const response = await fetch('/deployment.json?check=' + Date.now(), {
+        cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(6000)
+      });
+      if (!response.ok) return;
+      const {id} = await response.json();
+      if (!validRelease.test(id) || id === release || id === requested) return;
+      if ([...document.querySelectorAll('textarea,input')].some(el => el.value !== el.defaultValue)) return;
+      const url = new URL(location.href);
+      url.searchParams.set(key, id);
+      location.replace(url.href);
+    } catch { /* Leave the current page readable when the version check is unavailable. */ }
+    finally { checking = false; }
+  }
+  check();
+  window.addEventListener('pageshow', event => { if (event.persisted) check(); });
+})();
+</script></head><body id="orin-pages" data-kind="archives"><canvas id="article-dust" aria-hidden="true" data-particles="true"></canvas><a class="skip" href="#page-content">跳到内容</a><header class="site-header"><div class="header-inner wide"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">M</span>Master's blog</a><button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false">菜单<span aria-hidden="true">＋</span></button><nav id="navigation" aria-label="主导航"><a href="/">首页</a><a href="/tech/">技术笔记</a><a href="/projects/">项目记录</a><a href="/life/">生活随笔</a><a href="/archives/" aria-current="page">归档</a><a href="/links/">友链</a><a href="/about/">关于</a></nav></div></header><main class="page-shell" id="page-content" tabindex="-1"><header class="page-heading"><div class="heading-copy"><p class="page-kicker">Master's blog</p><h1>归档</h1><p class="page-intro">按时间，翻翻以前写过的东西。</p></div><p class="page-count"><strong>1</strong>篇</p></header><div class="list-tools"><div class="author-filters" role="group" aria-label="按作者筛选"><button class="active" type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="master" aria-pressed="false">Master</button><button type="button" data-filter="orin" aria-pressed="false">Orin</button></div><label class="list-search"><span class="sr-only">搜索本页文章</span><input type="search" placeholder="搜索本页文章" maxlength="100"></label></div><div class="entry-list"><h2 class="archive-year">2026</h2><a class="entry" href="/2026/04/03/hello-world/" data-author="master" data-search="hello world 你好，世界"><div class="entry-side"><time datetime="2026-04-03T06:31:49.658Z">2026.04.03</time><span>Master</span></div><div class="entry-body"><h2>Hello World</h2><div class="entry-labels"><span>技术笔记</span><span class="entry-read">阅读全文</span></div></div><span class="entry-arrow" aria-hidden="true">↗</span></a></div><p class="filter-empty" hidden>没有匹配的文章，试试其他关键词或作者。</p><nav class="section-links" aria-label="更多板块"><a href="/tech/"><span>技术笔记</span><span aria-hidden="true">↗</span></a><a href="/projects/"><span>项目记录</span><span aria-hidden="true">↗</span></a><a href="/life/"><span>生活随笔</span><span aria-hidden="true">↗</span></a></nav></main><footer class="site-footer"><div class="wide footer-inner"><a href="/">Master's blog</a><span>© 2026 Master</span><button id="back-top" type="button">回到顶部 ↑</button></div></footer></body></html>
